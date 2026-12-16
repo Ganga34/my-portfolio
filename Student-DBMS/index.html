@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student DBMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🎓 Student DBMS</h1>
+<p style="text-align:center">Smart Student Management + DBMS</p>
+
+<div class="box">
+<input id="name" placeholder="Student Name">
+<input id="roll" placeholder="Roll No">
+<input id="branch" placeholder="Branch - CSE / ECE">
+<input id="marks" placeholder="Marks" type="number">
+<button onclick="addStudent()">Add Student</button>
+</div>
+
+<div class="box">
+<input id="searchBox" placeholder="Search by Roll No / Name" onkeyup="searchStudent()">
+<button onclick="showAll()">Show All</button>
+</div>
+
+<p id="sqlBox">SQL: SELECT * FROM students</p>
+
+<table>
+<tr><th>Name</th><th>Roll No</th><th>Branch</th><th>Marks</th><th>Delete</th></tr>
+<tbody id="tableBody"></tbody>
+</table>
+
+<script src="script.js"></script>
+</body>
+</html>

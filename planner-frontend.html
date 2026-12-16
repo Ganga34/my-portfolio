@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Planner - Front-End</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #f0f7ff; padding: 30px 20px; }
+  .container { max-width: 750px; margin: 0 auto; }
+  h1 { text-align: center; color: #0066cc; font-size: 38px; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #555; margin-bottom: 30px; font-size: 16px; }
+  h2 { color: #0066cc; margin: 25px 0 15px 0; font-size: 26px; }
+  .add-box { display: flex; gap: 8px; flex-wrap: wrap; }
+  .add-box input, .add-box select { padding: 12px; border: 1.5px solid #0066cc; border-radius: 8px; font-size: 15px; outline: none; }
+  #taskInput { flex: 2; min-width: 200px; }
+  #subjectInput { flex: 1; }
+  #dateInput { flex: 1; }
+  #addBtn { background: #0090ff; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+  #addBtn:hover { background: #0066cc; }
+  .task { background: #d9ecff; padding: 14px 16px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .task span { font-size: 17px; }
+  .task b { color: #000; }
+  .del-btn { background: white; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; white-space: nowrap; }
+  .del-btn b { color: #ff0080; }
+  .note { text-align: center; color: #777; margin-top: 18px; font-size: 14px; }
+  .back { display: block; text-align: center; margin-top: 10px; color: #0066cc; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Student Planner</h1>
+  <p class="subtitle">By Gangadevi - Front-End</p>
+
+  <h2>Add New Task</h2>
+  <div class="add-box">
+    <input type="text" id="taskInput" placeholder="Ex: Maths Homework">
+    <select id="subjectInput">
+      <option>Maths</option>
+      <option>DBMS</option>
+      <option>Python</option>
+      <option>Java</option>
+      <option>OS</option>
+      <option>Other</option>
+    </select>
+    <input type="date" id="dateInput">
+    <button id="addBtn" onclick="addTask()">Add Task +</button>
+  </div>
+
+  <h2>My Tasks</h2>
+  <div id="taskList"></div>
+
+  <p class="note">Front-End: Refresh chesthe kotha tasks pothayi!</p>
+  <a class="back" href="index.html">Back to Portfolio</a>
+</div>
+
+<script>
+  // PURE FRONT-END - Memory lo matrame untundi, LocalStorage LEDU!
+  let tasks = [
+    { name: "Example: Complete HTML Project", subject: "", date: "" }
+  ];
+
+  function showTasks() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+    tasks.forEach((t, index) => {
+      let extra = "";
+      if (t.subject) extra += " - <b>" + t.subject + "</b>";
+      if (t.date) extra += " - " + t.date;
+      list.innerHTML += '<div class="task"><span>• ' + t.name + extra + '</span><button class="del-btn" onclick="deleteTask(' + index + ')">Delete <b>X</b></button></div>';
+    });
+  }
+
+  function addTask() {
+    let name = document.getElementById("taskInput").value;
+    let subject = document.getElementById("subjectInput").value;
+    let date = document.getElementById("dateInput").value;
+    if (name === "") { alert("Task peru ivvu ra!"); return; }
+    tasks.push({ name: name, subject: subject, date: date });
+    document.getElementById("taskInput").value = "";
+    document.getElementById("dateInput").value = "";
+    showTasks();
+  }
+
+  function deleteTask(index) {
+    tasks.splice(index, 1);
+    showTasks();
+  }
+
+  showTasks();
+</script>
+</body>
+</html>
